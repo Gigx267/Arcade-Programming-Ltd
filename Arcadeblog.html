@@ -12,13 +12,15 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 
   <style>
-    /* ── Root Variables (optimized blend) ── */
+    /* ── Root Variables ── */
     :root {
         --bg-dark: #050811;
         --neon-yellow: #ffee00;
         --neon-pink: #ff0055;
         --neon-cyan: #00f0ff;
         --neon-red: #ff003c;
+        --neon-purple: #b06cff;
+        --neon-orange: #ff8a1f;
         --panel-bg: rgba(10, 16, 26, 0.88);
         --hud-border: rgba(0, 240, 255, 0.25);
         --text-main: #e0f7fc;
@@ -27,6 +29,7 @@
         --teal-dark: #1a3a3c;
         --teal-primary: #b6d2d3;
         --text-light: #f5f5f5;
+        --nav-h: 68px;
     }
 
     * {
@@ -35,6 +38,8 @@
         box-sizing: border-box;
         font-family: 'Rajdhani', sans-serif;
     }
+
+    html { scroll-behavior: smooth; }
 
     body {
         background-color: var(--bg-dark);
@@ -115,17 +120,9 @@
     /* ── Animations ── */
     .navbar { animation: hudDrop 0.8s cubic-bezier(.16, 1, .3, 1) 0.15s both; }
     .page-header { animation: headerReveal 1s cubic-bezier(.16, 1, .3, 1) 0.3s both; }
-    .about-hero { animation: contentRise 0.9s cubic-bezier(.16, 1, .3, 1) 0.5s both; }
-    .mission-card, .value-card, .stat-item, .security-card {
-        animation: cardDeploy 0.75s cubic-bezier(.16, 1, .3, 1) both;
-    }
-    .mission-card:nth-child(1), .value-card:nth-child(1), .stat-item:nth-child(1), .security-card:nth-child(1) { animation-delay: 0.65s; }
-    .mission-card:nth-child(2), .value-card:nth-child(2), .stat-item:nth-child(2), .security-card:nth-child(2) { animation-delay: 0.8s; }
-    .mission-card:nth-child(3), .value-card:nth-child(3), .stat-item:nth-child(3), .security-card:nth-child(3) { animation-delay: 0.95s; }
-    .value-card:nth-child(4), .stat-item:nth-child(4), .security-card:nth-child(4) { animation-delay: 1.1s; }
-    .stats-grid, .values-section, .security-section, .footer, .blog-section {
-        animation: contentRise 0.9s cubic-bezier(.16, 1, .3, 1) 0.65s both;
-    }
+    .blog-masthead { animation: contentRise 0.9s cubic-bezier(.16, 1, .3, 1) 0.45s both; }
+    .blog-toolbar { animation: contentRise 0.9s cubic-bezier(.16, 1, .3, 1) 0.55s both; }
+    .blog-group { animation: contentRise 0.9s cubic-bezier(.16, 1, .3, 1) 0.65s both; }
 
     @keyframes pageBoot {
         from { opacity: 0; background-position: 50% 45%, 0 0, 0 0; }
@@ -142,10 +139,6 @@
     @keyframes contentRise {
         from { opacity: 0; transform: translateY(35px); }
         to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes cardDeploy {
-        from { opacity: 0; transform: perspective(700px) rotateX(18deg) translateY(30px) scale(.96); }
-        to { opacity: 1; transform: perspective(700px) rotateX(0) translateY(0) scale(1); }
     }
 
     /* Scanline Overlay */
@@ -250,40 +243,6 @@
         transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
-    /* ── Buttons ── */
-    .btn {
-        font-family: 'Orbitron', sans-serif;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        padding: 0.9rem 2rem;
-        background: transparent;
-        color: var(--neon-yellow);
-        border: 1px solid var(--neon-yellow);
-        clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-        position: relative;
-        cursor: pointer;
-        text-decoration: none;
-        display: inline-block;
-        transition: all 0.3s ease;
-        box-shadow: inset 0 0 10px rgba(255, 238, 0, 0.1);
-    }
-    .btn:hover {
-        background: var(--neon-yellow);
-        color: #000;
-        box-shadow: 0 0 20px rgba(255, 238, 0, 0.6);
-    }
-    .cta-secondary {
-        color: var(--neon-cyan);
-        border-color: var(--neon-cyan);
-        box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.1);
-    }
-    .cta-secondary:hover {
-        background: var(--neon-cyan);
-        color: #000;
-        box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
-    }
-
     /* ── Page Header ── */
     .page-header {
         max-width: 1400px;
@@ -323,377 +282,13 @@
         text-transform: uppercase;
     }
 
-    /* ── About Hero ── */
-    .about-hero {
-        max-width: 1400px;
-        margin: 1rem auto 3rem;
-        padding: 0 2rem;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-        align-items: center;
-    }
-    .about-hero-text p {
-        font-size: 1.2rem;
-        line-height: 1.7;
-        color: var(--text-main);
-        border-left: 3px solid var(--neon-cyan);
-        padding-left: 1.5rem;
-        margin-bottom: 1.5rem;
-    }
-    .about-hero-text .highlight {
-        color: var(--neon-yellow);
-        font-family: 'Orbitron', sans-serif;
-        font-weight: 700;
-    }
-    .about-hero-media {
-        position: relative;
-        border: 1px solid var(--neon-pink);
-        height: 360px;
-        overflow: hidden;
-        box-shadow: 0 0 30px rgba(255, 0, 85, 0.2);
-        animation: neonPulse 4s ease-in-out infinite;
-    }
-    .about-hero-media img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: contrast(125%) saturate(120%);
-    }
-    .about-hero-media .glitch-tag {
-        position: absolute;
-        bottom: 12px;
-        right: 12px;
-        background: rgba(5, 8, 17, 0.85);
-        border: 1px solid var(--neon-yellow);
-        color: var(--neon-yellow);
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.65rem;
-        padding: 4px 12px;
-        letter-spacing: 2px;
-    }
-
-    /* ── Mission ── */
-    .mission-section {
-        max-width: 1400px;
-        margin: 3rem auto;
-        padding: 0 2rem;
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 2rem;
-    }
-    .mission-card {
-        background: var(--panel-bg);
-        border: 1px solid var(--hud-border);
-        padding: 2rem 1.5rem;
-        position: relative;
-        clip-path: polygon(0 0, 95% 0, 100% 10%, 100% 100%, 5% 100%, 0 90%);
-        transition: all 0.3s ease;
-    }
-    .mission-card:hover {
-        border-color: var(--neon-yellow);
-        box-shadow: 0 0 20px rgba(255, 238, 0, 0.15);
-        transform: translateY(-6px);
-    }
-    .mission-card .card-number {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 2.5rem;
-        font-weight: 900;
-        color: var(--neon-pink);
-        opacity: 0.3;
-        position: absolute;
-        top: 10px;
-        right: 15px;
-    }
-    .mission-card h3 {
-        font-family: 'Orbitron', sans-serif;
-        color: var(--neon-cyan);
-        font-size: 1.2rem;
-        letter-spacing: 1px;
-        margin-bottom: 0.8rem;
-        text-transform: uppercase;
-    }
-    .mission-card p {
-        color: var(--text-main);
-        line-height: 1.6;
-        font-size: 1rem;
-    }
-
-    /* ── Stats ── */
-    .stats-section {
-        max-width: 1400px;
-        margin: 4rem auto;
-        padding: 0 2rem;
-    }
-    .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 2rem;
-        background: var(--panel-bg);
-        border: 1px solid var(--hud-border);
-        padding: 3rem 2rem;
-        position: relative;
-    }
-    .stats-grid::before {
-        content: "// SYSTEM_METRICS";
-        position: absolute;
-        top: -10px;
-        left: 20px;
-        background: var(--bg-dark);
-        color: var(--neon-pink);
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.6rem;
-        padding: 2px 8px;
-        border: 1px solid var(--neon-pink);
-        letter-spacing: 2px;
-    }
-    .stat-item { text-align: center; }
-    .stat-item .number {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 3rem;
-        font-weight: 900;
-        color: var(--neon-yellow);
-        text-shadow: 0 0 20px rgba(255, 238, 0, 0.3);
-    }
-    .stat-item .label {
-        font-family: 'Orbitron', sans-serif;
-        color: var(--neon-cyan);
-        font-size: 0.8rem;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        margin-top: 0.3rem;
-    }
-
-    /* ── Values ── */
-    .values-section {
-        max-width: 1400px;
-        margin: 4rem auto;
-        padding: 0 2rem;
-    }
-    .values-section .section-label {
-        font-family: 'Orbitron', sans-serif;
-        color: var(--neon-pink);
-        font-size: 0.9rem;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        border-bottom: 1px solid var(--hud-border);
-        padding-bottom: 0.5rem;
-        margin-bottom: 2rem;
-    }
-    .values-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-    }
-    .value-card {
-        background: var(--panel-bg);
-        border: 1px solid var(--hud-border);
-        padding: 1.8rem 1.5rem;
-        display: flex;
-        gap: 1.5rem;
-        align-items: flex-start;
-        transition: all 0.3s ease;
-    }
-    .value-card:hover {
-        border-color: var(--neon-pink);
-        box-shadow: 0 0 20px rgba(255, 0, 85, 0.15);
-    }
-    .value-icon {
-        font-size: 2rem;
-        color: var(--neon-yellow);
-        flex-shrink: 0;
-        width: 48px;
-        text-align: center;
-    }
-    .value-content h4 {
-        font-family: 'Orbitron', sans-serif;
-        color: var(--neon-cyan);
-        font-size: 1.1rem;
-        letter-spacing: 1px;
-        margin-bottom: 0.4rem;
-    }
-    .value-content p {
-        color: var(--text-main);
-        font-size: 0.95rem;
-        line-height: 1.6;
-        opacity: 0.85;
-    }
-
-    /* ─── SECURITY DIVISION ─── */
-    .security-section {
-        max-width: 1400px;
-        margin: 4rem auto;
-        padding: 0 2rem;
-    }
-    .security-section .section-label {
-        font-family: 'Orbitron', sans-serif;
-        color: var(--neon-red);
-        font-size: 0.9rem;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        border-bottom: 1px solid var(--neon-red);
-        padding-bottom: 0.5rem;
-        margin-bottom: 2rem;
-        text-shadow: 0 0 12px rgba(255, 0, 60, 0.3);
-    }
-    .security-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr 1fr;
-        gap: 2rem;
-        margin-bottom: 3rem;
-    }
-    .security-card {
-        background: var(--panel-bg);
-        border: 1px solid rgba(255, 0, 60, 0.25);
-        padding: 2rem 1.5rem;
-        position: relative;
-        transition: all 0.35s ease;
-        clip-path: polygon(0 0, 92% 0, 100% 8%, 100% 100%, 8% 100%, 0 92%);
-        overflow: hidden;
-    }
-    .security-card::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(circle at 30% 20%, rgba(255, 0, 60, 0.06), transparent 70%);
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.4s ease;
-    }
-    .security-card:hover::before { opacity: 1; }
-    .security-card:hover {
-        border-color: var(--neon-red);
-        box-shadow: 0 0 30px rgba(255, 0, 60, 0.15);
-        transform: translateY(-6px);
-    }
-    .security-card .sec-icon {
-        font-size: 2.8rem;
-        margin-bottom: 1rem;
-        display: block;
-        filter: drop-shadow(0 0 10px rgba(255, 0, 60, 0.3));
-    }
-    .security-card .sec-number {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.7rem;
-        font-weight: 700;
-        color: var(--neon-red);
-        letter-spacing: 2px;
-        opacity: 0.5;
-        margin-bottom: 0.5rem;
-        display: block;
-    }
-    .security-card h3 {
-        font-family: 'Orbitron', sans-serif;
-        color: #fff;
-        font-size: 1.1rem;
-        letter-spacing: 1px;
-        margin-bottom: 0.6rem;
-        text-transform: uppercase;
-    }
-    .security-card p {
-        color: var(--text-main);
-        line-height: 1.6;
-        font-size: 0.95rem;
-        opacity: 0.85;
-    }
-    .security-card .sec-tag {
-        display: inline-block;
-        margin-top: 1rem;
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.55rem;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        color: var(--neon-red);
-        border: 1px solid rgba(255, 0, 60, 0.3);
-        padding: 0.2rem 0.8rem;
-        clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
-    }
-
-    .security-feature-row {
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 2.5rem;
-        background: var(--panel-bg);
-        border: 1px solid rgba(255, 0, 60, 0.2);
-        padding: 2.5rem;
-        position: relative;
-        margin-top: 1rem;
-        clip-path: polygon(0 0, 97% 0, 100% 4%, 100% 100%, 3% 100%, 0 96%);
-    }
-    .security-feature-row::before {
-        content: "// THREAT_RESPONSE_PROTOCOL";
-        position: absolute;
-        top: -10px;
-        left: 20px;
-        background: var(--bg-dark);
-        color: var(--neon-red);
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.6rem;
-        padding: 2px 10px;
-        border: 1px solid var(--neon-red);
-        letter-spacing: 2px;
-    }
-    .security-feature-text h2 {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 1.6rem;
-        color: var(--neon-yellow);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-bottom: 1.2rem;
-        text-shadow: 0 0 20px rgba(255, 238, 0, 0.15);
-    }
-    .security-feature-text p {
-        font-size: 1.05rem;
-        line-height: 1.8;
-        color: var(--text-main);
-        border-left: 3px solid var(--neon-red);
-        padding-left: 1.5rem;
-        margin-bottom: 1.2rem;
-    }
-    .security-feature-text .highlight-red {
-        color: var(--neon-red);
-        font-family: 'Orbitron', sans-serif;
-        font-weight: 700;
-        text-shadow: 0 0 12px rgba(255, 0, 60, 0.3);
-    }
-    .security-feature-media {
-        position: relative;
-        border: 1px solid rgba(255, 0, 60, 0.3);
-        overflow: hidden;
-        height: 260px;
-        box-shadow: 0 0 30px rgba(255, 0, 60, 0.1);
-        animation: neonPulseRed 5s ease-in-out infinite;
-    }
-    .security-feature-media img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: contrast(130%) saturate(110%) brightness(0.85);
-    }
-    .security-feature-media .sec-glitch-tag {
-        position: absolute;
-        bottom: 12px;
-        left: 12px;
-        background: rgba(5, 8, 17, 0.88);
-        border: 1px solid var(--neon-red);
-        color: var(--neon-red);
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.6rem;
-        padding: 4px 14px;
-        letter-spacing: 2px;
-        text-shadow: 0 0 8px rgba(255, 0, 60, 0.4);
-    }
-    @keyframes neonPulseRed {
-        0%, 100% { box-shadow: 0 0 8px rgba(255, 0, 60, 0.15); }
-        50% { box-shadow: 0 0 25px rgba(255, 0, 60, 0.35); }
-    }
-
-    /* ── BLOG SECTION (blended) ── */
+    /* ═══════════════════════════════════════
+       BLOG — SECTIONED, ALL-IN-ONE VIEW
+       ═══════════════════════════════════════ */
     .blog-section {
-        padding: 5rem 2rem;
+        padding: 3.5rem 2rem 5rem;
         background: var(--teal-darker);
         position: relative;
-        overflow: hidden;
     }
     .blog-section::before {
         content: '';
@@ -707,31 +302,31 @@
         z-index: 0;
     }
     .blog-container {
-        max-width: 1200px;
+        max-width: 1280px;
         margin: 0 auto;
         position: relative;
         z-index: 1;
     }
+
+    /* Masthead */
+    .blog-masthead { text-align: center; margin-bottom: 2rem; }
     .section-title {
-        text-align: center;
-        color: var(--teal-primary);
-        font-size: 2.5rem;
-        margin-bottom: 3rem;
         font-family: 'Playfair Display', serif;
-        position: relative;
-        display: inline-block;
-        left: 50%;
-        transform: translateX(-50%);
+        font-size: clamp(1.9rem, 4vw, 2.9rem);
+        color: var(--teal-primary);
         letter-spacing: 2px;
+        display: block;
+        position: relative;
+        padding-bottom: 1rem;
         text-shadow: 0 0 30px rgba(182, 210, 211, 0.15);
     }
     .section-title::after {
         content: '';
         position: absolute;
-        bottom: -10px;
+        bottom: 0;
         left: 50%;
         transform: translateX(-50%);
-        width: 80px;
+        width: 90px;
         height: 3px;
         background: linear-gradient(90deg, transparent, var(--teal-primary), transparent);
         border-radius: 2px;
@@ -740,146 +335,306 @@
         content: '// ';
         color: var(--neon-cyan);
         font-family: 'Orbitron', sans-serif;
-        font-size: 0.8rem;
+        font-size: 0.85rem;
         opacity: 0.6;
     }
-    .blog-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 2rem;
+    .blog-sub {
+        margin-top: 1rem;
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+        color: rgba(224, 247, 252, 0.65);
     }
-    .blog-card {
-        background: var(--teal-dark);
-        border-radius: 12px;
-        overflow: hidden;
-        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        border: 1px solid rgba(182, 210, 211, 0.1);
+    .blog-sub strong { color: var(--neon-cyan); font-weight: 700; }
+
+    /* Sticky toolbar: jump chips + search */
+    .blog-toolbar {
+        position: sticky;
+        top: calc(var(--nav-h) + 10px);
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        flex-wrap: wrap;
+        padding: 0.7rem 0.9rem;
+        margin-bottom: 2.75rem;
+        background: rgba(8, 18, 20, 0.9);
+        border: 1px solid rgba(182, 210, 211, 0.14);
+        border-radius: 10px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+    }
+    .jump-scroll {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        flex: 1 1 320px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding: 2px;
+    }
+    .jump-scroll::-webkit-scrollbar { display: none; }
+    .jump-chip {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.6rem;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--teal-primary);
+        border: 1px solid rgba(182, 210, 211, 0.18);
+        border-radius: 999px;
+        padding: 0.5rem 0.9rem;
+        text-decoration: none;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .jump-chip em {
+        font-style: normal;
+        font-size: 0.55rem;
+        opacity: 0.65;
+        padding-left: 0.55rem;
+        border-left: 1px solid currentColor;
+    }
+    .jump-chip:hover {
+        color: #fff;
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 16px rgba(0, 240, 255, 0.18);
+    }
+    .jump-chip.is-active {
+        color: #050811;
+        background: var(--neon-cyan);
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+    }
+    .jump-chip.is-active em { opacity: 0.8; }
+
+    .blog-search {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.42rem 0.95rem;
+        border: 1px solid rgba(182, 210, 211, 0.18);
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.28);
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .blog-search:focus-within {
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+    }
+    .blog-search i { color: var(--neon-cyan); font-size: 0.75rem; }
+    .blog-search input {
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--text-light);
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+        width: 190px;
+    }
+    .blog-search input::placeholder { color: rgba(224, 247, 252, 0.35); }
+
+    /* Sections */
+    .blog-groups {
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+        scroll-margin-top: calc(var(--nav-h) + 90px);
+    }
+    .blog-group {
+        scroll-margin-top: calc(var(--nav-h) + 90px);
+        --accent: var(--teal-primary);
+    }
+    .group-head {
+        display: flex;
+        align-items: baseline;
+        gap: 0.9rem;
+        flex-wrap: wrap;
         position: relative;
-        transform: translateY(0);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(182, 210, 211, 0.12);
+        margin-bottom: 0.7rem;
     }
-    .blog-card::before {
+    .group-head::after {
         content: '';
         position: absolute;
-        inset: 0;
-        background: linear-gradient(135deg, transparent 40%, rgba(182, 210, 211, 0.03) 100%);
-        pointer-events: none;
-        z-index: 1;
+        left: 0;
+        bottom: -1px;
+        width: 100px;
+        height: 2px;
+        background: var(--accent);
+        box-shadow: 0 0 14px var(--accent);
     }
-    .blog-card:hover {
-        transform: translateY(-10px) scale(1.01);
-        border-color: var(--teal-primary);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(182, 210, 211, 0.05);
+    .group-index {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        padding: 0.2rem 0.6rem;
+        clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+        opacity: 0.9;
+    }
+    .group-title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+        color: var(--text-light);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .group-count {
+        margin-left: auto;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        opacity: 0.85;
+    }
+    .group-desc {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: rgba(224, 247, 252, 0.6);
+        margin-bottom: 1.5rem;
+        max-width: 70ch;
+    }
+
+    /* Compact card grid — the whole blog at a glance */
+    .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+        gap: 1.25rem;
+    }
+    .blog-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, rgba(26, 58, 60, 0.5), rgba(10, 20, 22, 0.92));
+        border: 1px solid rgba(182, 210, 211, 0.12);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 0.35s ease,
+                    box-shadow 0.35s ease;
     }
     .blog-card::after {
         content: '';
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
+        top: 0; left: 0; right: 0;
         height: 2px;
-        background: linear-gradient(90deg, transparent, var(--teal-primary), transparent);
+        background: linear-gradient(90deg, transparent, var(--accent), transparent);
         transform: scaleX(0);
-        transition: transform 0.5s ease;
+        transition: transform 0.45s ease;
         z-index: 2;
     }
-    .blog-card:hover::after { transform: scaleX(1); }
-    .blog-image {
-        height: 280px;
-        overflow: hidden;
-        position: relative;
-        background: #0a1416;
+    .blog-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--accent);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 22px -6px var(--accent);
     }
-    .blog-image img {
+    .blog-card:hover::after { transform: scaleX(1); }
+
+    .blog-thumb {
+        display: block;
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: linear-gradient(135deg, #123039, var(--teal-darker) 55%, var(--teal-dark));
+    }
+    .blog-thumb img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        display: block;
+        filter: saturate(0.92) contrast(1.05);
         transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
     }
-    .blog-card:hover .blog-image img {
-        transform: scale(1.05);
-        filter: brightness(1.1) contrast(1.05);
+    .blog-card:hover .blog-thumb img {
+        transform: scale(1.06);
+        filter: saturate(1.1) contrast(1.08) brightness(1.05);
     }
-    .blog-image::after {
+    .blog-thumb::after {
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(to top, rgba(10, 20, 22, 0.7) 0%, transparent 60%);
-        opacity: 0;
-        transition: opacity 0.4s ease;
+        background: linear-gradient(to top, rgba(10, 20, 22, 0.9), transparent 62%);
+        pointer-events: none;
     }
-    .blog-card:hover .blog-image::after { opacity: 1; }
+
     .blog-content {
-        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        flex: 1;
+        padding: 1rem 1.1rem 1.1rem;
         position: relative;
         z-index: 2;
     }
-    .blog-category {
-        color: var(--teal-primary);
-        font-size: 0.8rem;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        font-weight: 600;
-        display: inline-block;
-        padding: 0.2rem 0.8rem;
-        border: 1px solid rgba(182, 210, 211, 0.2);
-        border-radius: 20px;
-        background: rgba(182, 210, 211, 0.05);
-        transition: all 0.3s ease;
-    }
-    .blog-card:hover .blog-category {
-        border-color: var(--teal-primary);
-        background: rgba(182, 210, 211, 0.1);
-        box-shadow: 0 0 20px rgba(182, 210, 211, 0.05);
-    }
     .blog-title {
-        color: var(--text-light);
-        margin: 0.75rem 0 1rem;
-        font-size: 1.3rem;
         font-family: 'Montserrat', sans-serif;
         font-weight: 600;
-        line-height: 1.3;
+        font-size: 1rem;
+        line-height: 1.35;
+        color: var(--text-light);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
         transition: color 0.3s ease;
     }
-    .blog-card:hover .blog-title { color: var(--teal-primary); }
+    .blog-title a { color: inherit; text-decoration: none; }
+    .blog-card:hover .blog-title { color: var(--accent); }
+
     .blog-excerpt {
-        color: var(--text-light);
-        opacity: 0.8;
-        line-height: 1.7;
-        margin-bottom: 1.5rem;
-        font-size: 0.95rem;
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: rgba(245, 245, 245, 0.7);
         display: -webkit-box;
         -webkit-line-clamp: 3;
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
     .blog-meta {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 0.8rem;
+        margin-top: auto;
+        padding-top: 0.75rem;
         border-top: 1px solid rgba(182, 210, 211, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+    .blog-id {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.52rem;
+        letter-spacing: 1.5px;
+        color: rgba(182, 210, 211, 0.32);
     }
     .read-more {
-        color: var(--teal-primary);
-        text-decoration: none;
+        font-size: 0.8rem;
         font-weight: 600;
-        font-size: 0.9rem;
-        transition: all 0.3s ease;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        position: relative;
+        letter-spacing: 0.6px;
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.3s ease, text-shadow 0.3s ease;
     }
-    .read-more::after {
-        content: '→';
-        transition: transform 0.3s ease;
+    .read-more::after { content: ' →'; transition: none; }
+    .read-more:hover { color: #fff; text-shadow: 0 0 16px var(--accent); }
+
+    .no-results {
+        text-align: center;
+        padding: 3.5rem 1rem;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(182, 210, 211, 0.55);
+        border: 1px dashed rgba(182, 210, 211, 0.18);
+        border-radius: 10px;
     }
-    .read-more:hover {
-        color: var(--text-light);
-        text-shadow: 0 0 20px rgba(182, 210, 211, 0.3);
-    }
-    .read-more:hover::after { transform: translateX(6px); }
+    .no-results[hidden] { display: none; }
 
     /* ── Footer ── */
     .footer {
@@ -917,12 +672,8 @@
         margin-bottom: 1.5rem;
         text-transform: uppercase;
     }
-    .footer-links {
-        list-style: none;
-    }
-    .footer-links li {
-        margin-bottom: 0.8rem;
-    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.8rem; }
     .footer-links a {
         color: var(--text-main);
         text-decoration: none;
@@ -964,10 +715,6 @@
         color: rgba(224, 247, 252, 0.6);
     }
 
-    @keyframes neonPulse {
-        0%, 100% { box-shadow: 0 0 8px rgba(0, 240, 255, 0.15); }
-        50% { box-shadow: 0 0 18px rgba(0, 240, 255, 0.35); }
-    }
     @keyframes navItemIn {
         from { opacity: 0; transform: translateX(-12px); }
         to { opacity: 1; transform: translateX(0); }
@@ -1030,22 +777,12 @@
 
     /* ── Responsive ── */
     @media (max-width: 1200px) {
-        .stats-grid { grid-template-columns: repeat(2, 1fr); }
-        .mission-section { grid-template-columns: 1fr 1fr; }
-        .mission-section .mission-card:last-child { grid-column: span 2; }
-        .security-grid { grid-template-columns: 1fr 1fr; }
-        .security-feature-row { grid-template-columns: 1fr; }
-        .security-feature-media { height: 200px; }
-        .about-hero { grid-template-columns: 1fr; }
-        .about-hero-media { height: 260px; }
         .page-header h1 { font-size: 3.2rem; }
-        .values-grid { grid-template-columns: 1fr; }
         .footer-container { grid-template-columns: 1fr 1fr; }
-        .blog-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 992px) {
-        .security-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 900px) {
+        .blog-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
     }
 
     @media (max-width: 768px) {
@@ -1089,52 +826,39 @@
         }
         .page-header { margin-top: 5rem; padding: 1.5rem 1rem 1rem; }
         .page-header h1 { font-size: 2.4rem; }
-        .about-hero { padding: 0 1rem; }
-        .about-hero-text p { font-size: 1rem; padding-left: 1rem; }
-        .mission-section { grid-template-columns: 1fr; padding: 0 1rem; }
-        .mission-section .mission-card:last-child { grid-column: span 1; }
-        .stats-grid { grid-template-columns: 1fr 1fr; padding: 2rem 1rem; }
-        .stat-item .number { font-size: 2.2rem; }
-        .values-section { padding: 0 1rem; }
-        .value-card { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
-        .security-section { padding: 0 1rem; }
-        .security-grid { grid-template-columns: 1fr; }
-        .security-feature-row { padding: 1.8rem 1.2rem; grid-template-columns: 1fr; }
-        .security-feature-media { height: 170px; }
-        .security-feature-text h2 { font-size: 1.2rem; }
-        .security-feature-text p { font-size: 0.95rem; padding-left: 1rem; }
+
+        .blog-section { padding: 2.5rem 1rem 3.5rem; }
+        .blog-toolbar {
+            top: calc(var(--nav-h) + 6px);
+            padding: 0.6rem;
+            gap: 0.6rem;
+        }
+        .blog-search { flex: 1 1 100%; }
+        .blog-search input { width: 100%; }
+        .blog-groups { gap: 2.5rem; }
+        .group-count { margin-left: 0; width: 100%; }
         .footer-container { grid-template-columns: 1fr; gap: 2rem; }
         .footer-social { justify-content: flex-start; }
         #music-controls { bottom: 16px; right: 16px; padding: 8px 12px; gap: 6px; flex-wrap: wrap; }
         #music-controls button { font-size: 0.55rem; padding: 4px 10px; }
-        .blog-section { padding: 3rem 1rem; }
-        .section-title { font-size: 2rem; width: 100%; left: 0; transform: none; text-align: center; }
-        .blog-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-        .blog-image { height: 220px; }
-        .blog-title { font-size: 1.1rem; }
+    }
+
+    @media (max-width: 600px) {
+        .blog-grid { grid-template-columns: 1fr; }
+        .blog-thumb { aspect-ratio: 16 / 8; }
     }
 
     @media (max-width: 480px) {
         .page-header h1 { font-size: 1.8rem; }
         .page-header .subhead { font-size: 0.8rem; }
-        .about-hero-media { height: 190px; }
-        .stats-grid { grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1.5rem 0.8rem; }
-        .stat-item .number { font-size: 1.8rem; }
-        .stat-item .label { font-size: 0.65rem; }
         .navbar { padding: 0.4rem 0.8rem; }
         .logo { font-size: 1.1rem; }
         .logo::before { font-size: 0.35rem; top: -6px; }
-        .security-feature-media { height: 140px; }
-        .security-card { padding: 1.5rem 1rem; }
-        .security-card .sec-icon { font-size: 2rem; }
-        .blog-section { padding: 2rem 0.8rem; }
         .section-title { font-size: 1.6rem; }
-        .blog-image { height: 180px; }
-        .blog-content { padding: 1.2rem; }
-        .blog-card:hover { transform: translateY(-5px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
         *, *::before, *::after {
             animation-duration: 0.01ms !important;
             transition-duration: 0.01ms !important;
@@ -1184,214 +908,294 @@
 
   <!-- MAIN CONTENT -->
   <main>
-   
 
-    <!-- SECURITY DIVISION -->
-    <section class="security-section">
-      <div class="section-label">// security division // threat response</div>
-      <div class="security-grid">
-        <div class="security-card">
-          <span class="sec-icon"><i class="fas fa-bug"></i></span>
-          <span class="sec-number">SEC-01</span>
-          <h3>Vulnerability Research</h3>
-          <p>We hunt for zero‑days and obscure exploits to ensure your digital assets remain impenetrable.</p>
-          <span class="sec-tag">active threat intel</span>
-        </div>
-        <div class="security-card">
-          <span class="sec-icon"><i class="fas fa-network-wired"></i></span>
-          <span class="sec-number">SEC-02</span>
-          <h3>Network Hardening</h3>
-          <p>Architecting resilient infrastructures that can withstand DDoS, injection, and lateral movement.</p>
-          <span class="sec-tag">zero trust</span>
-        </div>
-        <div class="security-card">
-          <span class="sec-icon"><i class="fas fa-user-secret"></i></span>
-          <span class="sec-number">SEC-03</span>
-          <h3>Red Teaming</h3>
-          <p>Simulated adversarial attacks to expose blind spots—because the best defense is a good offense.</p>
-          <span class="sec-tag">simulated ops</span>
-        </div>
-        <div class="security-card">
-          <span class="sec-icon"><i class="fas fa-lock"></i></span>
-          <span class="sec-number">SEC-04</span>
-          <h3>Zero‑Day Defense</h3>
-          <p>Proactive monitoring and AI‑driven threat detection to stop attacks before they execute.</p>
-          <span class="sec-tag">ai vigilant</span>
-        </div>
-      </div>
-
-      <div class="security-feature-row">
-        <div class="security-feature-text">
-          <h2><i class="fas fa-shield" style="color: var(--neon-red); margin-right: 12px;"></i> Threat Response Protocol</h2>
-          <p>
-            Our <span class="highlight-red">security division</span> operates on a
-            zero‑trust architecture, combining
-            <span class="highlight-red">AI‑driven anomaly detection</span> with
-            human‑led red teaming. We don't wait for breaches—we preempt them.
-          </p>
-          <p style="margin-top: 0.5rem;">
-            <span class="highlight-red">//</span> 24/7 monitoring &nbsp; <span class="highlight-red">//</span>
-            real‑time threat intelligence &nbsp; <span class="highlight-red">//</span> immutable logs
-          </p>
-          <a href="#" class="btn cta-secondary" style="margin-top: 1.2rem; display: inline-block;">
-            <i class="fas fa-shield-halved"></i> Explore Security
-          </a>
-        </div>
-        <div class="security-feature-media">
-          <img src="https://i.pinimg.com/736x/0c/5b/c3/0c5bc34a017a1e9a06846f8e7d082a5d.jpg" alt="cyber defense" />
-          <span class="sec-glitch-tag">// ACTIVE_SHIELD</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- HACKER'S BLOG (blended) -->
-    <section class="blog-section">
+    <section class="blog-section" id="blog">
       <div class="blog-container">
-        <h2 class="section-title">Africa Number 1 Hacker's Blog</h2>
-        <div class="blog-grid">
-          <!-- Blog 1 -->
-          <div class="blog-card">
-            <div class="blog-image"><img src="pt10.png" alt="Ethical Hacking" /></div>
-            <div class="blog-content">
-              <span class="blog-category">Ethical Hacking</span>
-              <h3 class="blog-title">The Rise and Fall of Cybersecurity in Africa</h3>
-              <p class="blog-excerpt">An in-depth analysis of the cybersecurity landscape in Africa, highlighting key challenges and success stories.</p>
-              <div class="blog-meta">
-                <a href="Blogpost2.html" class="read-more">Read More →</a>
-              </div>
-            </div>
+
+        <!-- MASTHEAD -->
+        <div class="blog-masthead">
+          <h2 class="section-title">Africa Number 1 Hacker's Blog</h2>
+          <p class="blog-sub">
+            <strong>12 posts</strong> — the entire archive on one page, grouped by discipline.
+            Jump to a section or search to narrow the feed.
+          </p>
+        </div>
+
+        <!-- STICKY TOOLBAR -->
+        <div class="blog-toolbar" id="blogToolbar">
+          <div class="jump-scroll" role="navigation" aria-label="Blog sections">
+            <a class="jump-chip is-active" href="#blogGroups" data-target="all">All <em>12</em></a>
+            <a class="jump-chip" href="#sec-cyber-crimes" data-target="sec-cyber-crimes">Cyber Crimes <em>6</em></a>
+            <a class="jump-chip" href="#sec-security" data-target="sec-security">Security <em>2</em></a>
+            <a class="jump-chip" href="#sec-ethical-hacking" data-target="sec-ethical-hacking">Ethical Hacking <em>1</em></a>
+            <a class="jump-chip" href="#sec-cyber-security" data-target="sec-cyber-security">Cyber Security <em>1</em></a>
+            <a class="jump-chip" href="#sec-ai-development" data-target="sec-ai-development">AI Development <em>1</em></a>
+            <a class="jump-chip" href="#sec-viruses" data-target="sec-viruses">Viruses <em>1</em></a>
           </div>
-          <!-- Blog 2 -->
-          <div class="blog-card">
-            <div class="blog-image"><img src="https://i.pinimg.com/1200x/58/0e/69/580e693d89eb49404f5ecbe11ada1b20.jpg " alt="AI-powered backend development" /></div>
-            <div class="blog-content">
-              <span class="blog-category">AI Development</span>
-              <h3 class="blog-title">AI as the Backend: The New Trend in Development</h3>
-              <p class="blog-excerpt">Explore how AI-powered services are changing backend development, from automating workflows to building smarter, more adaptive applications.</p>
-              <div class="blog-meta">
-                <a href="Blogpost123.html" class="read-more">Read More →</a>
-              </div>
+          <label class="blog-search">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input type="search" id="blogSearch" placeholder="Search posts…" aria-label="Search blog posts" />
+          </label>
+        </div>
+
+        <!-- SECTIONS -->
+        <div class="blog-groups" id="blogGroups">
+
+          <!-- ── CYBER CRIMES ── -->
+          <section class="blog-group" id="sec-cyber-crimes" style="--accent: var(--neon-red);">
+            <div class="group-head">
+              <span class="group-index">SEC_01</span>
+              <h3 class="group-title">Cyber Crimes</h3>
+              <span class="group-count">6 posts</span>
             </div>
-          </div>
-          <div class="blog-card">
-            <div class="blog-image"><img src="pt2.png" alt="Security" /></div>
-            <div class="blog-content">
-              <span class="blog-category">Security</span>
-              <h3 class="blog-title">Key Methods in Digital Forensics: A Comprehensive Guide</h3>
-              <p class="blog-excerpt">Digital forensics is crucial in today's digital age. This guide covers essential methods for investigating digital evidence effectively.</p>
-              <div class="blog-meta">
-                <a href="Blogpost3.html" class="read-more">Read More →</a>
-              </div>
+            <p class="group-desc">Nation-state crews, ransomware gangs and the conflicts reshaping the global threat landscape.</p>
+
+            <div class="blog-grid">
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blogpost4.html" aria-label="Cyber Wars in Nigeria in the Last 10 Years">
+                  <img src="fwy (14).jpg" alt="Cyber Wars in Nigeria" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blogpost4.html">Cyber Wars in Nigeria in the Last 10 Years</a></h4>
+                  <p class="blog-excerpt">An analysis of the major cyber conflicts in Nigeria over the past decade, exploring their impact and lessons learned.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_01</span>
+                    <a href="Blogpost4.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blogpost5.html" aria-label="Top 10 Hacker Groups Operating in 2025">
+                  <img src="tre (2).heic" alt="Hacker Groups" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blogpost5.html">Top 10 Hacker Groups Operating in 2025</a></h4>
+                  <p class="blog-excerpt">A detailed overview of the most notorious hacker groups active in 2025, their tactics, and the threats they pose.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_02</span>
+                    <a href="Blogpost5.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blogpost6.html" aria-label="Sandworm Team: Russia's Cyber Army">
+                  <img src="tre (4).jpg" alt="Sandworm" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blogpost6.html">Sandworm Team: Russia’s Cyber Army and Their Military Operations</a></h4>
+                  <p class="blog-excerpt">An in-depth look at the Sandworm Team, their origins, and their significant role in Russia's cyber warfare strategy.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_03</span>
+                    <a href="Blogpost6.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blogpost7.html" aria-label="The World's Cyber Superpowers">
+                  <img src="tre (3).jpg" alt="Cyber Superpowers" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blogpost7.html">The World’s Cyber Superpowers: Countries Leading State-Sponsored Cyber Warfare</a></h4>
+                  <p class="blog-excerpt">An exploration of the nations at the forefront of cyber warfare, their capabilities, and the geopolitical implications.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_04</span>
+                    <a href="Blogpost7.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blogpost8.html" aria-label="Lazarus Group: North Korea's Cyber Warriors">
+                  <img src="tre (2).jpg" alt="Lazarus Group" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blogpost8.html">Lazarus Group: North Korea’s Cyber Warriors</a></h4>
+                  <p class="blog-excerpt">A comprehensive profile of the Lazarus Group, their cyber activities, and their impact on global cybersecurity.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_05</span>
+                    <a href="Blogpost8.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blog9.html" aria-label="AI-Powered Cyber Attacks">
+                  <img src="fwy (1).jpg" alt="AI Cyber Attacks" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blog9.html">AI-Powered Cyber Attacks</a></h4>
+                  <p class="blog-excerpt">An exploration of how artificial intelligence is being leveraged to conduct sophisticated cyber attacks and the implications for cybersecurity.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_06</span>
+                    <a href="Blog9.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
             </div>
-          </div>
-          <!-- Blog 3 -->
-          <div class="blog-card">
-            <div class="blog-image"><img src="fwy (14).jpg" alt="Cyber Crimes" /></div>
-            <div class="blog-content">
-              <span class="blog-category">Cyber Crimes</span>
-              <h3 class="blog-title">Cyber Wars in Nigeria in the Last 10 Years</h3>
-              <p class="blog-excerpt">An analysis of the major cyber conflicts in Nigeria over the past decade, exploring their impact and lessons learned.</p>
-              <div class="blog-meta">
-                <a href="Blogpost4.html" class="read-more">Read More →</a>
-              </div>
+          </section>
+
+          <!-- ── SECURITY ── -->
+          <section class="blog-group" id="sec-security" style="--accent: var(--neon-cyan);">
+            <div class="group-head">
+              <span class="group-index">SEC_02</span>
+              <h3 class="group-title">Security</h3>
+              <span class="group-count">2 posts</span>
             </div>
-          </div>
-          <!-- Blog 4 -->
-          <div class="blog-card">
-            <div class="blog-image"><img src="tre (2).heic" alt="Hacker Groups" /></div>
-            <div class="blog-content">
-              <span class="blog-category">Cyber Crimes</span>
-              <h3 class="blog-title">Top 10 Hacker Groups Operating in 2025</h3>
-              <p class="blog-excerpt">A detailed overview of the most notorious hacker groups active in 2025, their tactics, and the threats they pose.</p>
-              <div class="blog-meta">
-                <a href="Blogpost5.html" class="read-more">Read More →</a>
-              </div>
+            <p class="group-desc">Forensics, tooling and the practical craft of defending systems.</p>
+
+            <div class="blog-grid">
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blogpost3.html" aria-label="Key Methods in Digital Forensics">
+                  <img src="pt2.png" alt="Security" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blogpost3.html">Key Methods in Digital Forensics: A Comprehensive Guide</a></h4>
+                  <p class="blog-excerpt">Digital forensics is crucial in today's digital age. This guide covers essential methods for investigating digital evidence effectively.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_07</span>
+                    <a href="Blogpost3.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blogpost1.html" aria-label="Using Free APIs to Develop QR Codes">
+                  <img src="pt4.png" alt="QR Codes" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blogpost1.html">Using Free APIs to Develop QR Codes and Understanding Binarization</a></h4>
+                  <p class="blog-excerpt">For developers, creating QR codes has never been easier thanks to free APIs and libraries. Explore innovative applications in 2025.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_08</span>
+                    <a href="Blogpost1.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
             </div>
-          </div>
-          <!-- Blog 5 -->
-          <div class="blog-card">
-            <div class="blog-image"><img src="pt4.png" alt="QR Codes" /></div>
-            <div class="blog-content">
-              <span class="blog-category">Security</span>
-              <h3 class="blog-title">Using Free APIs to Develop QR Codes and Understanding Binarization</h3>
-              <p class="blog-excerpt">For developers, creating QR codes has never been easier thanks to free APIs and libraries. Explore innovative applications in 2025.</p>
-              <div class="blog-meta">
-                <a href="Blogpost1.html" class="read-more">Read More →</a>
-              </div>
+          </section>
+
+          <!-- ── ETHICAL HACKING ── -->
+          <section class="blog-group" id="sec-ethical-hacking" style="--accent: var(--neon-yellow);">
+            <div class="group-head">
+              <span class="group-index">SEC_03</span>
+              <h3 class="group-title">Ethical Hacking</h3>
+              <span class="group-count">1 post</span>
             </div>
-          </div>
-          <!-- Blog 6 -->
-          <div class="blog-card">
-            <div class="blog-image"><img src="tre (4).jpg" alt="Sandworm" /></div>
-            <div class="blog-content">
-              <span class="blog-category">Cyber Crimes</span>
-              <h3 class="blog-title">Sandworm Team: Russia’s Cyber Army and Their Military Operations</h3>
-              <p class="blog-excerpt">An in-depth look at the Sandworm Team, their origins, and their significant role in Russia's cyber warfare strategy.</p>
-              <div class="blog-meta">
-                <a href="Blogpost6.html" class="read-more">Read More →</a>
-              </div>
+            <p class="group-desc">Perspectives on the people and practice of offensive security done right.</p>
+
+            <div class="blog-grid">
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blogpost2.html" aria-label="The Rise and Fall of Cybersecurity in Africa">
+                  <img src="pt10.png" alt="Ethical Hacking" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blogpost2.html">The Rise and Fall of Cybersecurity in Africa</a></h4>
+                  <p class="blog-excerpt">An in-depth analysis of the cybersecurity landscape in Africa, highlighting key challenges and success stories.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_09</span>
+                    <a href="Blogpost2.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
             </div>
-          </div>
-          <!-- Blog 7 -->
-          <div class="blog-card">
-            <div class="blog-image"><img src="tre (3).jpg" alt="Cyber Superpowers" /></div>
-            <div class="blog-content">
-              <span class="blog-category">Cyber Crimes</span>
-              <h3 class="blog-title">The World’s Cyber Superpowers: Countries Leading State-Sponsored Cyber Warfare</h3>
-              <p class="blog-excerpt">An exploration of the nations at the forefront of cyber warfare, their capabilities, and the geopolitical implications.</p>
-              <div class="blog-meta">
-                <a href="Blogpost7.html" class="read-more">Read More →</a>
-              </div>
+          </section>
+
+          <!-- ── CYBER SECURITY ── -->
+          <section class="blog-group" id="sec-cyber-security" style="--accent: var(--terminal-green);">
+            <div class="group-head">
+              <span class="group-index">SEC_04</span>
+              <h3 class="group-title">Cyber Security</h3>
+              <span class="group-count">1 post</span>
             </div>
-          </div>
-          <!-- Blog 8 -->
-          <div class="blog-card">
-            <div class="blog-image"><img src="tre (2).jpg" alt="Lazarus Group" /></div>
-            <div class="blog-content">
-              <span class="blog-category">Cyber Crimes</span>
-              <h3 class="blog-title">Lazarus Group: North Korea’s Cyber Warriors</h3>
-              <p class="blog-excerpt">A comprehensive profile of the Lazarus Group, their cyber activities, and their impact on global cybersecurity.</p>
-              <div class="blog-meta">
-                <a href="Blogpost8.html" class="read-more">Read More →</a>
-              </div>
+            <p class="group-desc">Tradecraft, espionage and what it takes to operate at the highest level.</p>
+
+            <div class="blog-grid">
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blog10.html" aria-label="A Guide To a CIA Hacker">
+                  <img src="fwy (2).jpg" alt="CIA Hacker" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blog10.html">A Guide To a CIA Hacker — sophisticated, adaptive, and dangerous</a></h4>
+                  <p class="blog-excerpt">An in-depth look at a CIA hacker's toolkit, techniques, and the evolving nature of cyber espionage.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_10</span>
+                    <a href="Blog10.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
             </div>
-          </div>
-          <!-- Blog 9 -->
-          <div class="blog-card">
-            <div class="blog-image"><img src="fwy (1).jpg" alt="AI Cyber Attacks" /></div>
-            <div class="blog-content">
-              <span class="blog-category">Cyber Crimes</span>
-              <h3 class="blog-title">AI-Powered Cyber Attacks</h3>
-              <p class="blog-excerpt">An exploration of how artificial intelligence is being leveraged to conduct sophisticated cyber attacks and the implications for cybersecurity.</p>
-              <div class="blog-meta">
-                <a href="Blog9.html" class="read-more">Read More →</a>
-              </div>
+          </section>
+
+          <!-- ── AI DEVELOPMENT ── -->
+          <section class="blog-group" id="sec-ai-development" style="--accent: var(--neon-purple);">
+            <div class="group-head">
+              <span class="group-index">SEC_05</span>
+              <h3 class="group-title">AI Development</h3>
+              <span class="group-count">1 post</span>
             </div>
-          </div>
-          <!-- Blog 10 -->
-          <div class="blog-card">
-            <div class="blog-image"><img src="fwy (2).jpg" alt="CIA Hacker" /></div>
-            <div class="blog-content">
-              <span class="blog-category">Cyber Security</span>
-              <h3 class="blog-title">A Guide To a CIA Hacker - sophisticated, adaptive, and dangerous</h3>
-              <p class="blog-excerpt">An in-depth look at a CIA hacker's toolkit, techniques, and the evolving nature of cyber espionage.</p>
-              <div class="blog-meta">
-                <a href="Blog10.html" class="read-more">Read More →</a>
-              </div>
+            <p class="group-desc">Where machine intelligence meets the backend stack.</p>
+
+            <div class="blog-grid">
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blogpost123.html" aria-label="AI as the Backend">
+                  <img src="https://i.pinimg.com/1200x/58/0e/69/580e693d89eb49404f5ecbe11ada1b20.jpg" alt="AI-powered backend development" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blogpost123.html">AI as the Backend: The New Trend in Development</a></h4>
+                  <p class="blog-excerpt">Explore how AI-powered services are changing backend development, from automating workflows to building smarter, more adaptive applications.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_11</span>
+                    <a href="Blogpost123.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
             </div>
-          </div>
-          <!-- Blog 11 -->
-          <div class="blog-card">
-            <div class="blog-image"><img src="fwy (15).jpg" alt="Malware" /></div>
-            <div class="blog-content">
-              <span class="blog-category">Viruses</span>
-              <h3 class="blog-title">The Top 30 Most Dangerous Malware</h3>
-              <p class="blog-excerpt">Malware represents one of the most significant threats in the digital landscape, evolving from simple viruses to sophisticated ransomware and spyware.</p>
-              <div class="blog-meta">
-                <a href="Blog11.html" class="read-more">Read More →</a>
-              </div>
+          </section>
+
+          <!-- ── VIRUSES ── -->
+          <section class="blog-group" id="sec-viruses" style="--accent: var(--neon-orange);">
+            <div class="group-head">
+              <span class="group-index">SEC_06</span>
+              <h3 class="group-title">Viruses</h3>
+              <span class="group-count">1 post</span>
             </div>
-          </div>
+            <p class="group-desc">Malware history, taxonomy and the ones that did real damage.</p>
+
+            <div class="blog-grid">
+
+              <article class="blog-card">
+                <a class="blog-thumb" href="Blog11.html" aria-label="The Top 30 Most Dangerous Malware">
+                  <img src="fwy (15).jpg" alt="Malware" loading="lazy" onerror="this.style.display='none'" />
+                </a>
+                <div class="blog-content">
+                  <h4 class="blog-title"><a href="Blog11.html">The Top 30 Most Dangerous Malware</a></h4>
+                  <p class="blog-excerpt">Malware represents one of the most significant threats in the digital landscape, evolving from simple viruses to sophisticated ransomware and spyware.</p>
+                  <div class="blog-meta">
+                    <span class="blog-id">// POST_12</span>
+                    <a href="Blog11.html" class="read-more">Read</a>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- EMPTY STATE -->
+          <p class="no-results" id="noResults" hidden>// No matching posts — try another query.</p>
+
         </div>
       </div>
     </section>
@@ -1416,7 +1220,7 @@
           <li><a href="#">About</a></li>
           <li><a href="#">Projects</a></li>
           <li><a href="#">Security</a></li>
-          <li><a href="#">Blog</a></li>
+          <li><a href="#blog">Blog</a></li>
         </ul>
       </div>
       <div>
@@ -1452,7 +1256,7 @@
 
   <script>
     (function() {
-      // ── TERMINAL INTRO ──
+      /* ── TERMINAL INTRO ── */
       const terminalLines = document.querySelectorAll('.terminal-text .line');
       let lineIndex = 0;
       const introContainer = document.getElementById('introContainer');
@@ -1463,28 +1267,22 @@
           lineIndex++;
           setTimeout(typeNextLine, 180);
         } else {
-          setTimeout(() => {
-            introContainer.classList.add('is-complete');
-          }, 400);
+          setTimeout(() => introContainer.classList.add('is-complete'), 400);
         }
       }
       setTimeout(typeNextLine, 300);
 
-      // ── MATRIX CANVAS ──
+      /* ── MATRIX CANVAS ── */
       const canvas = document.getElementById('matrixCanvas');
       const ctx = canvas.getContext('2d');
       let width, height, columns, drops;
 
       function initMatrix() {
-        const container = document.getElementById('canvas-container');
-        const rect = container.getBoundingClientRect();
+        const rect = document.getElementById('canvas-container').getBoundingClientRect();
         width = canvas.width = rect.width;
         height = canvas.height = rect.height;
         columns = Math.floor(width / 18);
-        drops = new Array(columns).fill(0);
-        for (let i = 0; i < drops.length; i++) {
-          drops[i] = Math.floor(Math.random() * -100);
-        }
+        drops = new Array(columns).fill(0).map(() => Math.floor(Math.random() * -100));
       }
 
       function drawMatrix() {
@@ -1495,9 +1293,7 @@
         for (let i = 0; i < drops.length; i++) {
           const char = String.fromCharCode(0x30A0 + Math.random() * 96);
           ctx.fillText(char, i * 18, drops[i] * 18);
-          if (drops[i] * 18 > height && Math.random() > 0.975) {
-            drops[i] = 0;
-          }
+          if (drops[i] * 18 > height && Math.random() > 0.975) drops[i] = 0;
           drops[i]++;
         }
         requestAnimationFrame(drawMatrix);
@@ -1507,14 +1303,14 @@
       initMatrix();
       drawMatrix();
 
-      // ── MOBILE MENU ──
+      /* ── MOBILE MENU ── */
       const toggle = document.getElementById('mobileToggle');
       const navLinks = document.getElementById('navLinks');
 
       toggle.addEventListener('click', function() {
-        const expanded = this.getAttribute('aria-expanded') === 'true' ? false : true;
+        const expanded = this.getAttribute('aria-expanded') !== 'true';
         this.setAttribute('aria-expanded', expanded);
-        navLinks.classList.toggle('is-open');
+        navLinks.classList.toggle('is-open', expanded);
       });
 
       navLinks.querySelectorAll('a').forEach(link => {
@@ -1524,15 +1320,13 @@
         });
       });
 
-      // ── MUSIC CONTROLS (dummy) ──
+      /* ── MUSIC CONTROLS (dummy) ── */
       const playBtn = document.getElementById('playBtn');
       const muteBtn = document.getElementById('muteBtn');
       const statusDot = document.getElementById('statusDot');
-      let isPlaying = false;
       let isMuted = false;
 
       playBtn.addEventListener('click', () => {
-        isPlaying = true;
         statusDot.classList.remove('muted');
         statusDot.style.background = '#00ff88';
         statusDot.style.boxShadow = '0 0 10px #00ff88';
@@ -1542,17 +1336,84 @@
 
       muteBtn.addEventListener('click', () => {
         isMuted = !isMuted;
-        if (isMuted) {
-          statusDot.classList.add('muted');
-          statusDot.style.background = '#ff4444';
-          statusDot.style.boxShadow = '0 0 10px #ff4444';
-          muteBtn.textContent = '🔊 Unmute';
-        } else {
-          statusDot.classList.remove('muted');
-          statusDot.style.background = '#00ff88';
-          statusDot.style.boxShadow = '0 0 10px #00ff88';
-          muteBtn.textContent = '⏸ Mute';
-        }
+        statusDot.classList.toggle('muted', isMuted);
+        muteBtn.textContent = isMuted ? '🔊 Unmute' : '⏸ Mute';
+      });
+
+      /* ═══════════════════════════════════════
+         BLOG: nav-height sync, search, scroll-spy
+         ═══════════════════════════════════════ */
+      const navbarEl = document.querySelector('.navbar');
+      function syncNavHeight() {
+        document.documentElement.style.setProperty('--nav-h', navbarEl.offsetHeight + 'px');
+      }
+      syncNavHeight();
+      window.addEventListener('resize', syncNavHeight);
+
+      const groups = Array.from(document.querySelectorAll('.blog-group'));
+      const cards = Array.from(document.querySelectorAll('.blog-card'));
+      const chips = Array.from(document.querySelectorAll('.jump-chip'));
+      const searchInput = document.getElementById('blogSearch');
+      const noResults = document.getElementById('noResults');
+
+      // Build a search index per card (title + excerpt + section name)
+      cards.forEach(card => {
+        const title = card.querySelector('.blog-title')?.textContent || '';
+        const excerpt = card.querySelector('.blog-excerpt')?.textContent || '';
+        const section = card.closest('.blog-group')?.querySelector('.group-title')?.textContent || '';
+        card.dataset.search = (title + ' ' + excerpt + ' ' + section).toLowerCase();
+      });
+
+      function applyFilter() {
+        const q = searchInput.value.trim().toLowerCase();
+        const counts = {};
+        let total = 0;
+
+        groups.forEach(group => {
+          let visible = 0;
+          group.querySelectorAll('.blog-card').forEach(card => {
+            const match = !q || card.dataset.search.includes(q);
+            card.style.display = match ? '' : 'none';
+            if (match) visible++;
+          });
+          counts[group.id] = visible;
+          total += visible;
+          group.hidden = (visible === 0);
+
+          const countEl = group.querySelector('.group-count');
+          if (countEl) countEl.textContent = visible + (visible === 1 ? ' post' : ' posts');
+        });
+
+        chips.forEach(chip => {
+          const em = chip.querySelector('em');
+          if (!em) return;
+          const target = chip.dataset.target;
+          em.textContent = target === 'all' ? total : (counts[target] || 0);
+        });
+
+        noResults.hidden = total > 0;
+      }
+      searchInput.addEventListener('input', applyFilter);
+
+      // Scroll-spy: highlight the chip for the section in view
+      if ('IntersectionObserver' in window) {
+        const spy = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            chips.forEach(c => c.classList.remove('is-active'));
+            const chip = chips.find(c => c.dataset.target === entry.target.id);
+            if (chip) chip.classList.add('is-active');
+          });
+        }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+
+        groups.forEach(g => spy.observe(g));
+      }
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => c.classList.remove('is-active'));
+          chip.classList.add('is-active');
+        });
       });
     })();
   </script>
